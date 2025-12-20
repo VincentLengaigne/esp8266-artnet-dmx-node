@@ -1,0 +1,10 @@
+src/
+├── programme_masque.ino      // setup() / loop() MINIMAL
+├── Recepteur.h               // structures, constantes, extern
+│
+├── Config.cpp                // EEPROM / config
+├── WiFiManager.cpp           // WiFi + AP + captive portal
+├── WebServer.cpp             // routes HTTP / API
+├── ArtNet.cpp                // ArtNet / DMX
+├── System.cpp                // status, uptime, LED, reset
+└── Utils.cpp                 // helpers divers

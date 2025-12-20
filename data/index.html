@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Récepteur ArtNet</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="container">
+
+    <h1>🎛 Récepteur ArtNet</h1>
+
+    <!-- ÉTAT -->
+    <div class="card">
+      <h2>État du système</h2>
+      <p><strong>Nom :</strong> <span id="nomdelappareil">—</span></p>
+      <p><strong>Adresse IP :</strong> <span id="ip">—</span></p>
+      <p><strong>Réseau WiFi :</strong> <span id="ssid">—</span></p>
+      <p><strong>Adresse DMX :</strong> <span id="dmxadress">—</span></p>
+      <p><strong>WiFi :</strong> <span id="wifiMode">—</span></p>
+      <p><strong>DMX :</strong> <span id="dmxStatus">—</span></p>
+      <p><strong>Uptime :</strong> <span id="uptime">—</span></p>
+      <p><strong>Firmware :</strong> <span id="firmware">—</span></p>
+
+    </div>
+
+    <!-- CONFIG -->
+  <div class="card">
+  <h2>Configuration</h2>
+
+  <div id="lockBox">
+    <button id="unlockBtn">🔓 Mode installateur</button>
+  </div>
+
+  <!-- 🔒 FORMULAIRE CACHABLE -->
+  <div id="configForm">
+    <label>Nom de l’appareil</label>
+    <input id="machinename">
+
+    <label>Réseau WiFi</label>
+    <input id="new_ssid">
+
+    <label>Mot de passe WiFi</label>
+    <input id="new_password" type="password">
+
+    <label>Adresse DMX</label>
+    <input id="new_dmxadress" type="number" min="1" max="512">
+
+    <hr>
+    <label>Nouveau PIN installateur</label>
+    <input id="new_pin" type="password" placeholder="4 à 6 chiffres">
+
+<button id="changePinBtn">🔐 Changer le PIN</button>
+
+<hr>
+
+<h3 style="color:red">⚠️ Zone dangereuse</h3>
+
+<button id="factoryResetBtn" style="background:#b00000">
+  🧯 RESET USINE
+</button>
+<div id="otaBlock" class="installer-only hidden">
+  <h3>🔄 Mise à jour firmware</h3>
+  <input type="file" id="otaFile">
+  <progress id="otaProgress" value="0" max="100"></progress>
+  <button id="otaBtn">Mettre à jour</button>
+</div>
+
+
+
+
+    <button id="submitBtn">💾 Enregistrer</button>
+    <p id="statusMsg"></p>
+  </div>
+</div>
+
+  </div>
+
+  <footer>
+    Développé par <strong>Vincent Lengaigne</strong><br>
+    <a href="mailto:vincentl.regie@gmail.com">vincentl.regie@gmail.com</a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

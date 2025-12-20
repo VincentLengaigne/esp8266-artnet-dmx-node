@@ -1,0 +1,120 @@
+* {
+  box-sizing: border-box;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(135deg, #1e1e2f, #2c2c44);
+  color: #fff;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  max-width: 500px;
+  margin: auto;
+  padding: 20px;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.card {
+  background: #2f2f48;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+.card h2 {
+  margin-top: 0;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  padding-bottom: 8px;
+}
+
+p {
+  margin: 8px 0;
+}
+
+label {
+  display: block;
+  margin-top: 12px;
+  font-size: 0.9em;
+  opacity: 0.85;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  border-radius: 6px;
+  border: none;
+  outline: none;
+  font-size: 1em;
+}
+
+input[type="number"] {
+  appearance: textfield;
+}
+
+button {
+  width: 100%;
+  margin-top: 18px;
+  padding: 12px;
+  background: #4cafef;
+  border: none;
+  border-radius: 8px;
+  color: #000;
+  font-size: 1.1em;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+button:hover {
+  background: #6fc3ff;
+}
+
+#statusMsg {
+  margin-top: 12px;
+  font-size: 0.9em;
+  text-align: center;
+}
+
+footer {
+  margin-top: auto;
+  text-align: center;
+  padding: 15px;
+  font-size: 0.85em;
+  background: rgba(0,0,0,0.3);
+}
+
+footer a {
+  color: #4cafef;
+  text-decoration: none;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+.locked {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+#lockBox {
+  margin-bottom: 10px;
+  text-align: right;
+}
+
+.hidden {
+  display: none;
+}
+.locked {
+  display: none;
+}
