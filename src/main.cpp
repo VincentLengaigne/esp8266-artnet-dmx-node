@@ -6,6 +6,7 @@ void setup() {
   initFilesystem();
   configInit();
   wifiInit();
+  dmxInit();
   initArtnet();
   webInit();
 }
@@ -15,5 +16,6 @@ void setup() {
 void loop() {
   wifiLoop();
   artnetLoop();
+  dmxLoop(); 
   systemLoop();
 }

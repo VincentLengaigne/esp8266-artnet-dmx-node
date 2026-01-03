@@ -6,8 +6,10 @@ ArtnetWifi artnet;
 unsigned long lastArtNetPacketMs = 0;
 unsigned long lastDmxTime = 0;
 
+
+
 void initArtnet() {
-  artnet.setArtDmxCallback(switchRelais);
+  artnet.setArtDmxCallback(onArtDmx);
   artnet.begin();
 }
 
@@ -53,3 +55,4 @@ void switchRelais(uint16_t universe, uint16_t length, uint8_t sequence, uint8_t*
     else digitalWrite(LED_ROUGE, LOW);
   }
 }
+
