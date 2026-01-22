@@ -2,87 +2,102 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
+  <title>ESP8266 ArtNet → DMX</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Récepteur ArtNet</title>
-  <link rel="stylesheet" href="style.css">
+
+  <link rel="stylesheet" href="/style.css">
 </head>
-
 <body>
-  <div class="container">
 
-    <h1>🎛 Récepteur ArtNet</h1>
+  <h1>🎛️ Récepteur ArtNet → DMX</h1>
 
-    <!-- ÉTAT -->
-    <div class="card">
-      <h2>État du système</h2>
-      <p><strong>Nom :</strong> <span id="nomdelappareil">—</span></p>
-      <p><strong>Adresse IP :</strong> <span id="ip">—</span></p>
-      <p><strong>Réseau WiFi :</strong> <span id="ssid">—</span></p>
-      <p><strong>Adresse DMX :</strong> <span id="dmxadress">—</span></p>
-      <p><strong>WiFi :</strong> <span id="wifiMode">—</span></p>
-      <p><strong>DMX :</strong> <span id="dmxStatus">—</span></p>
-      <p><strong>Uptime :</strong> <span id="uptime">—</span></p>
-      <p><strong>Firmware :</strong> <span id="firmware">—</span></p>
+  <!-- ================= STATUS ================= -->
+  <section class="card">
+    <h2>📡 État du système</h2>
 
-    </div>
+    <p><strong>Nom :</strong> <span id="nomdelappareil">—</span></p>
+    <p><strong>IP :</strong> <span id="ip">—</span></p>
+    <p><strong>SSID :</strong> <span id="ssid">—</span></p>
+    <p><strong>Mode WiFi :</strong> <span id="wifiMode">—</span></p>
 
-    <!-- CONFIG -->
-  <div class="card">
-  <h2>Configuration</h2>
+    <p><strong>DMX :</strong> <span id="dmxStatus">—</span></p>
+    <p><strong>Adresse DMX :</strong> <span id="dmxadress">—</span></p> 
 
-  <div id="lockBox">
-    <button id="unlockBtn">🔓 Mode installateur</button>
-  </div>
+    <p><strong>Uptime :</strong> <span id="uptime">—</span></p>
+    <p><strong>Firmware :</strong> <span id="firmware">—</span></p>
+  </section>
 
-  <!-- 🔒 FORMULAIRE CACHABLE -->
-  <div id="configForm">
-    <label>Nom de l’appareil</label>
-    <input id="machinename">
+  <!-- ================= UNLOCK ================= -->
+  <section class="card">
+    <button id="unlockBtn">🔓 Déverrouiller (installateur)</button>
+  </section>
 
-    <label>Réseau WiFi</label>
-    <input id="new_ssid">
+  <!-- ================= CONFIG ================= -->
+  <section id="configForm" class="card hidden">
+    <h2>⚙️ Configuration</h2>
 
-    <label>Mot de passe WiFi</label>
-    <input id="new_password" type="password">
+    <form>
+      <label>
+        Nom de l’appareil :
+        <input id="machinename" type="text" placeholder="Nom">
+      </label>
 
-    <label>Adresse DMX</label>
-    <input id="new_dmxadress" type="number" min="1" max="512">
+      <label>
+        SSID WiFi :
+        <input id="new_ssid" type="text" placeholder="SSID">
+      </label>
 
-    <hr>
-    <label>Nouveau PIN installateur</label>
-    <input id="new_pin" type="password" placeholder="4 à 6 chiffres">
+      <label>
+        Mot de passe WiFi :
+        <input id="new_password" type="password" placeholder="Mot de passe">
+      </label>
 
-<button id="changePinBtn">🔐 Changer le PIN</button>
+      <label>
+        Adresse DMX :
+        <input id="new_dmxadress" type="number" min="1" max="512">
+      </label>
 
-<hr>
+      <button id="submitBtn" type="button">💾 Enregistrer</button>
+    </form>
 
-<h3 style="color:red">⚠️ Zone dangereuse</h3>
-
-<button id="factoryResetBtn" style="background:#b00000">
-  🧯 RESET USINE
-</button>
-<div id="otaBlock" class="installer-only hidden">
-  <h3>🔄 Mise à jour firmware</h3>
-  <input type="file" id="otaFile">
-  <progress id="otaProgress" value="0" max="100"></progress>
-  <button id="otaBtn">Mettre à jour</button>
-</div>
-
-
-
-
-    <button id="submitBtn">💾 Enregistrer</button>
     <p id="statusMsg"></p>
-  </div>
-</div>
+  </section>
 
-  </div>
+  <!-- ZONE DANGEREUSE -->
+<div class="card hidden" id="dangerZone">
+  <h2>⚠️ Zone dangereuse</h2>
+
+  <button id="factoryResetBtn" class="danger">
+    🧨 Réinitialisation usine
+  </button>
+</div>
+  <!-- ================= PIN ================= -->
+  <section class="card hidden" id="pinBlock">
+    <h2>🔑 PIN installateur</h2>
+
+    <input id="new_pin" type="password" placeholder="Nouveau PIN">
+    <button id="changePinBtn">Changer le PIN</button>
+  </section>
+
+  <!-- ================= OTA ================= -->
+  <section id="otaBlock" class="card hidden">
+    <h2>⬆️ Mise à jour firmware (OTA)</h2>
+
+    <input type="file" id="otaFile" accept=".bin">
+    <progress id="otaProgress" value="0" max="100"></progress>
+    <br><br>
+    <button id="otaBtn">Mettre à jour</button>
+  </section>
+
+ 
 
   <footer>
-    Développé par <strong>Vincent Lengaigne</strong><br>
-    <a href="mailto:vincentl.regie@gmail.com">vincentl.regie@gmail.com</a>
+    <p>
+      Développé par <strong>Vincent Lengaigne</strong><br>
+      📧 <a href="mailto:vincent.lengaigne@gmail.com">vincent.lengaigne@gmail.com</a>
+    </p>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="/script.js"></script>
 </body>
 </html>

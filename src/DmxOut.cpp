@@ -57,8 +57,7 @@ void dmxLoop() {
   sendDMX(/*dmxBuffer, dmxLength*/);
 }
 
-void onArtDmx(uint16_t universe, uint16_t length,
-              uint8_t sequence, uint8_t* data) {
+void onArtDmx(uint16_t universe, uint16_t length, uint8_t sequence, uint8_t* data) {
   // Adresse DMX de départ (ex: config.dmxAddress)
   dmxSetSlots(data, length, 1);
 }
